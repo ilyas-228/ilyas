@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameVault - Download Your Favorite Games</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #ff6b35;
+            --secondary: #2a2a72;
+            --dark: #1a1a2e;
+            --light: #f8f9fa;
+            --success: #4ade80;
+            --warning: #facc15;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--dark), #16213e);
+            color: var(--light);
+            min-height: 100vh;
+            padding-bottom: 2rem;
+        }
+
+        header {
+            background: rgba(26, 26, 46, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .logo i {
+            color: var(--success);
+        }
+
+        .search-bar {
+            display: flex;
+            width: 50%;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 50px 0 0 50px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 1rem;
+        }
+
+        .search-bar input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .search-bar button {
+            background: var(--primary);
+            border: none;
+            padding: 12px 25px;
+            border-radius: 0 50px 50px 0;
+            color: white;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .search-bar button:hover {
+            background: #e55a2b;
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .section-title {
+            margin: 2rem 0 1.5rem;
+            font-size: 2.2rem;
+            font-weight: 700;
+            text-align: center;
+            background: linear-gradient(to right, var(--primary), var(--success));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .game-card {
+            background: rgba(42, 42, 114, 0.7);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .game-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .game-image {
+            height: 180px;
+            width: 100%;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .game-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .game-info {
+            padding: 1.5rem;
+        }
+
+        .game-title {
+            font-size: 1.4rem;
+            margin-bottom: 0.8rem;
+            color: white;
+        }
+
+        .game-description {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 1.2rem;
+            min-height: 80px;
+        }
+
+        .requirements {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 12px;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+
+        .requirements h4 {
+            color: var(--success);
+            margin-bottom: 8px;
+            font-size: 1rem;
+        }
+
+        .requirements p {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .download-btn {
+            width: 100%;
+            padding: 12px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .download-btn:hover {
+            background: #e55a2b;
+            transform: scale(1.03);
+        }
+
+        .download-btn i {
+            font-size: 1.2rem;
+        }
+
+        .filter-section {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 1.5rem 0;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid transparent;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 3rem;
+            grid-column: 1 / -1;
+        }
+
+        .no-results i {
+            font-size: 5rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .no-results p {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding: 1.5rem;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .search-bar {
+                width: 100%;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .games-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .logo {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <i class="fas fa-gamepad"></i>
+                <span>GameVault</span>
+            </div>
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Search for games...">
+                <button id="searchBtn"><i class="fas fa-search"></i> Search</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <h2 class="section-title">Featured Games</h2>
+        
+        <div class="filter-section">
+            <button class="filter-btn active" data-category="all">All Games</button>
+            <button class="filter-btn" data-category="fps">FPS</button>
+            <button class="filter-btn" data-category="rpg">RPG</button>
+            <button class="filter-btn" data-category="action">Action</button>
+            <button class="filter-btn" data-category="adventure">Adventure</button>
+        </div>
+
+        <div class="games-grid" id="gamesContainer">
+            <!-- Games will be populated by JavaScript -->
+        </div>
+    </main>
+
+    <footer>
+        <p>GameVault - The ultimate gaming download hub | This is a demo site - No actual downloads available</p>
+        <p>© 2025 GameVault. All game trademarks are property of their respective owners.</p>
+    </footer>
+
+    <script>
+        // Game data with real image URLs
+        const games = [
+            {
+                id: 1,
+                title: "Call of Duty: Modern Warfare",
+                description: "Experience the ultimate online multiplayer action with realistic combat and cinematic intensity.",
+                category: "fps",
+                image: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=800&q=80",
+                requirements: "OS: Windows 10 64-bit\nProcessor: Intel Core i5-2500K / AMD Ryzen R5 1600X\nMemory: 12 GB RAM\nGraphics: NVIDIA GeForce GTX 970 / AMD Radeon RX 580"
+            },
+            {
+                id: 2,
+                title: "Far Cry 6",
+                description: "Fight against oppression in Yara, a tropical paradise frozen in time. Lead the revolution.",
+                category: "fps",
+                image: "https://images.unsplash.com/photo-1600269452483-8e7d4a8b5e6e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=800&q=80",
+                requirements: "OS: Windows 10 64-bit\nProcessor: AMD Ryzen 5 3600X / Intel Core i7-7700\nMemory: 16 GB RAM\nGraphics: AMD RX 5700 / Nvidia GTX 1070"
+            },
+            {
+                id: 3,
+                title: "Crysis Remastered",
+                description: "The legendary first-person shooter returns with cutting-edge graphical features and enhanced gameplay.",
+                category: "fps",
+                image: "https://images.unsplash.com/photo-1552820728-8b83bb6b773f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=800&q=80",
+                requirements: "OS: Windows 10 64-bit\nProcessor: Intel Core i5-7600K / AMD Ryzen 5 1600\nMemory: 12 GB RAM\nGraphics: NVIDIA GTX 1070 / AMD Radeon Vega 56"
+            },
+            {
+                id: 4,
+                title: "Assassin's Creed Valhalla",
+                description: "Become Eivor, a legendary Viking raider on a quest for glory. Explore England's Dark Ages.",
+                category: "rpg",
+                image: "https://images.unsplash.com/photo-1612237532411-514a8f7f8d5d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=800&q=80",
+                requirements: "OS: Windows 10 64-bit\nProcessor: AMD Ryzen 3 1200 / Intel Core i5-4460\nMemory: 8 GB RAM\nGraphics: AMD Radeon R9 380 / Nvidia GTX 960"
+            },
+            {
+                id: 5,
+                title: "The Witcher 3: Wild Hunt",
+                description: "Play as Geralt of Rivia, a monster hunter in a vast open world filled with dangerous creatures.",
+                category: "rpg",
+                image: "https://images.unsplash.com/photo-1551103782-8ab0493f1a3c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=800&q=80",
+                requirements: "OS: Windows 7 64-bit\nProcessor: Intel Core i5-2500K / AMD Phenom II X4 940\nMemory: 6 GB RAM\nGraphics: NVIDIA GeForce GTX 660 / AMD Radeon HD 7870"
+            },
+            {
+                id: 6,
+                title: "Red Dead Redemption 2",
+                description: "America, 1899. Arthur Morgan and the Van der Linde gang are outlaws on the run.",
+                category: "adventure",
+                image: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=800&q=80",
+                requirements: "OS: Windows 10 64-bit\nProcessor: Intel Core i7-4770K / AMD Ryzen 5 1500X\nMemory: 12 GB RAM\nGraphics: NVIDIA GeForce GTX 1060 / AMD Radeon RX 480"
+            },
+            {
+                id: 7,
+                title: "Cyberpunk 2077",
+                description: "An open-world, action-adventure story set in Night City, a megalopolis obsessed with power and body modification.",
+                category: "rpg",
+                image: "https://images.unsplash.com/photo-1637042028070-773a0e056c89?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=800&q=80",
+                requirements: "OS: Windows 10 64-bit\nProcessor: Intel Core i7-6700 / AMD Ryzen 5 3600\nMemory: 12 GB RAM\nGraphics: NVIDIA GeForce GTX 1060 / AMD Radeon RX 580"
+            },
+            {
+                id: 8,
+                title: "Elden Ring",
+                description: "A fantasy action-RPG adventure set within a world created by Hidetaka Miyazaki and George R. R. Martin.",
+                category: "rpg",
+                image: "https://images.unsplash.com/photo-1623331904211-57d367831dad?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=800&q=80",
+                requirements: "OS: Windows 10 64-bit\nProcessor: Intel Core i5-8400 / AMD Ryzen 3 3300X\nMemory: 12 GB RAM\nGraphics: NVIDIA GeForce GTX 1060 / AMD Radeon RX 580"
+            }
+        ];
+
+        // DOM elements
+        const gamesContainer = document.getElementById('gamesContainer');
+        const searchInput = document.getElementById('searchInput');
+        const searchBtn = document.getElementById('searchBtn');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+
+        // Render games
+        function renderGames(gamesToRender) {
+            gamesContainer.innerHTML = '';
+            
+            if (gamesToRender.length === 0) {
+                gamesContainer.innerHTML = `
+                    <div class="no-results">
+                        <i class="fas fa-search"></i>
+                        <p>No games found matching your search. Try another term!</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            gamesToRender.forEach(game => {
+                const gameCard = document.createElement('div');
+                gameCard.className = 'game-card';
+                gameCard.innerHTML = `
+                    <div class="game-image">
+                        <img src="${game.image}" alt="${game.title} cover" onerror="this.style.display='none'">
+                    </div>
+                    <div class="game-info">
+                        <h3 class="game-title">${game.title}</h3>
+                        <p class="game-description">${game.description}</p>
+                        <div class="requirements">
+                            <h4><i class="fas fa-microchip"></i> System Requirements</h4>
+                            <p>${game.requirements.replace(/\n/g, '<br>')}</p>
+                        </div>
+                        <button class="download-btn" onclick="downloadGame(${game.id})">
+                            <i class="fas fa-download"></i> Download Game
+                        </button>
+                    </div>
+                `;
+                gamesContainer.appendChild(gameCard);
+            });
+        }
+
+        // Download function (non-functional as requested)
+        function downloadGame(gameId) {
+            const game = games.find(g => g.id === gameId);
+            alert(`Download initiated for "${game.title}"!\n\nThis is a demo site - no actual download will occur.`);
+        }
+
+        // Filter games by category
+        function filterGames(category) {
+            if (category === 'all') {
+                renderGames(games);
+            } else {
+                const filtered = games.filter(game => game.category === category);
+                renderGames(filtered);
+            }
+            
+            // Update active button
+            filterButtons.forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.dataset.category === category) {
+                    btn.classList.add('active');
+                }
+            });
+        }
+
+        // Search games
+        function searchGames(query) {
+            const searchTerm = query.toLowerCase().trim();
+            if (!searchTerm) {
+                renderGames(games);
+                return;
+            }
+            
+            const filtered = games.filter(game => 
+                game.title.toLowerCase().includes(searchTerm) || 
+                game.description.toLowerCase().includes(searchTerm) ||
+                game.category.toLowerCase().includes(searchTerm)
+            );
+            
+            renderGames(filtered);
+        }
+
+        // Event listeners
+        searchBtn.addEventListener('click', () => {
+            searchGames(searchInput.value);
+        });
+
+        searchInput.addEventListener('keyup', (e) => {
+            if (e.key === 'Enter') {
+                searchGames(searchInput.value);
+            }
+        });
+
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                filterGames(button.dataset.category);
+            });
+        });
+
+        // Initialize
+        renderGames(games);
+    </script>
+</body>
+</html>
